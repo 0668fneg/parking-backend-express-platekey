@@ -1,0 +1,13 @@
+{
+  "version": "2025-08-01",
+  "kind": "CAR",
+  "currency": "MOP",
+  "rounding": "UP_30MIN",
+  "free_minutes": 15,
+  "daily_cap": 48,
+  "overnight": { "enabled": true, "start": "22:00", "end": "08:00", "cap": 30 },
+  "rates": [
+    { "mode": "BLOCK", "from_min": 0,  "to_min": 60, "price": 6 },
+    { "mode": "STEP",  "from_min": 60, "step_min": 30, "price": 3 }
+  ]
+}

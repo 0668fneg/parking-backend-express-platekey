@@ -1,0 +1,12 @@
+{
+  "version": "2025-08-01",
+  "kind": "MOTORCYCLE",
+  "currency": "MOP",
+  "rounding": "UP_30MIN",
+  "free_minutes": 0,
+  "daily_cap": 24,
+  "rates": [
+    { "mode": "BLOCK", "from_min": 0,  "to_min": 60, "price": 3 },
+    { "mode": "STEP",  "from_min": 60, "step_min": 30, "price": 1.5 }
+  ]
+}

@@ -1,0 +1,55 @@
+openapi: 3.0.3
+expireSec: { type: integer }
+Payment:
+type: object
+properties:
+paymentId: { type: string }
+sessionId: { type: string }
+channel: { type: string }
+amount: { type: number }
+status: { type: string, enum: [PENDING, SUCCESS, FAIL, REFUNDED] }
+paidAt: { type: string, format: date-time }
+PaymentCallback:
+type: object
+required: [requestNo, status]
+properties:
+requestNo: { type: string }
+channelTxnId: { type: string }
+status: { type: string, enum: [SUCCESS, FAIL] }
+amount: { type: number }
+paidAt: { type: string, format: date-time }
+sign: { type: string }
+GateOpenRequest:
+type: object
+required: [gateId, reason]
+properties:
+gateId: { type: string }
+reason: { type: string, enum: [PAID, WHITELIST, MANUAL] }
+requestId: { type: string }
+ManualReleaseRequest:
+type: object
+properties:
+reason: { type: string }
+operator: { type: string }
+WhitelistEntry:
+type: object
+properties:
+id: { type: string }
+plateNo: { type: string }
+region: { $ref: '#/components/schemas/PlateRegion' }
+validFrom: { type: string, format: date-time }
+validTo: { type: string, format: date-time }
+remarks: { type: string }
+WhitelistCreateRequest:
+type: object
+required: [plateNo]
+properties:
+plateNo: { type: string }
+region: { $ref: '#/components/schemas/PlateRegion' }
+validTo: { type: string, format: date-time }
+remarks: { type: string }
+
+
+responses:
+BadRequest:
+description: Validation failed
