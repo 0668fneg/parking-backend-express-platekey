@@ -29,7 +29,7 @@ export type Currency = "MOP";                                    // 货币：默
 export type PaymentChannel = "H5" | "AUTOPAY" | "CARD";          // 订单来源/支付端
 export type DeviceType = "CAMERA" | "GATE";                      // 设备类型
 export type GateActionStatus = "SUCCESS" | "TIMEOUT" | "FAILED"; // 抬杆结果
-
+export type StallType = "REGULAR" | "EV" | "ACCESSIBLE" | "MOTO"; //车位类型
 /**
  * —— 会话/订单核心模型 ——————————————
  * 按 plate.key（region:kind:normalized）进行唯一性/查询
@@ -41,6 +41,7 @@ export type EntryRecord = {
   entryTime: string;          // 入场时间（ISO8601）
   exitTime?: string;          // 离场时间（ISO8601）
   status: EntryStatus;        // 当前状态
+  stallType?: StallType;      //(入场时判断)
   tariffId?: string;          // 费率方案（可选）
   createdAt?: string;         // 元数据（可选）
   updatedAt?: string;         // 元数据（可选）
@@ -59,6 +60,11 @@ export type ParkingOrder = {
   updatedAt?: string;
 };
 
+// 停车场占位结构（按车位类型区分容量与占用）
+export type LotOccupancy = {
+  lotId: string;
+  byType: Record<StallType, { capacity: number; used: number }>;
+};
 /**
  * —— 通行许可/账户规则 ——————————————
  */
